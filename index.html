@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le calendrier de l'Avent de Marcel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Yeseva+One&family=Nunito+Sans:opsz,wght@6..12,400;6..12,700;6..12,800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: chaleureux, décalé, bienveillant — une pause de 2 minutes par jour
+   IDEA: un village enneigé la nuit ; chaque porte est une fenêtre qu'on allume
+   PICTURE: maisons à toits pentus, guirlande électrique qui s'éclaire jour après jour
+   COLOUR and TYPE: nuit marine CCAS #1B3A5C, lumière dorée #FFC857, corail #EE6C4D, turquoise #2A9D8F ; Yeseva One + Nunito Sans
+   LAYOUT: titre court, village plein écran, porte ouverte en fenêtre modale */
+:root{color-scheme:dark;--night:#1B3A5C;--deep:#11263d;--snow:#F3F6F8;--gold:#FFC857;--coral:#EE6C4D;--teal:#2A9D8F;--ink:#F3F6F8;--muted:#b9c7d6}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#d8e3ec;color:var(--ink);font:16px/1.55 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+.sky{position:relative;background:
+ radial-gradient(1.5px 1.5px at 12% 18%,#fff8,transparent 60%),radial-gradient(1px 1px at 28% 9%,#fff9,transparent 60%),
+ radial-gradient(1.5px 1.5px at 47% 22%,#fff7,transparent 60%),radial-gradient(1px 1px at 66% 12%,#fffa,transparent 60%),
+ radial-gradient(1.5px 1.5px at 83% 26%,#fff8,transparent 60%),radial-gradient(1px 1px at 92% 8%,#fff9,transparent 60%),
+ linear-gradient(#0c1d30 0%,var(--night) 55%,#24496e 100%);padding:clamp(24px,4vw,56px) max(4vw,16px) 0;overflow:hidden}
+.moon{position:absolute;right:max(6vw,20px);top:28px;width:clamp(56px,8vw,96px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fffbe8,#f3e6b8 60%,#d9c98f);box-shadow:0 0 60px 10px #fff3c433}
+header{position:relative;max-width:1180px;margin:0 auto;padding-right:clamp(70px,12vw,140px)}
+h1{font:400 clamp(32px,5.4vw,56px)/1.05 "Yeseva One",Georgia,serif;margin:0 0 10px;text-wrap:balance}
+.lede{max-width:60ch;margin:0;color:var(--muted);font-size:17px}
+.progress{margin:14px 0 0;font-weight:700;color:var(--gold)}
+.garland{display:block;width:100%;max-width:1180px;height:70px;margin:18px auto -6px}
+.village{position:relative;max-width:1180px;margin:0 auto;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(8px,1.4vw,18px);align-items:end}
+.house{position:relative;background:var(--h,#2c557d);border-radius:4px 4px 0 0;padding:clamp(10px,1.4vw,16px);padding-top:clamp(14px,2vw,20px);display:grid;grid-template-columns:1fr 1fr;gap:clamp(8px,1.2vw,14px);box-shadow:inset -10px 0 0 #0002}
+.house::before{content:"";position:absolute;left:-8%;right:-8%;bottom:100%;height:var(--roof,70px);background:linear-gradient(#e9f0f5,#c9d6e1 40%,var(--r,#13283f) 41%);clip-path:polygon(50% 0,100% 100%,0 100%)}
+.house::after{content:"";position:absolute;left:68%;bottom:calc(100% + var(--roof,70px)*.45);width:12%;height:calc(var(--roof,70px)*.5);background:var(--r,#13283f);border-top:5px solid #e9f0f5}
+.house:nth-child(1){--h:#2a5a80;--roof:64px;margin-top:40px}
+.house:nth-child(2){--h:#2A9D8F;--r:#1a5c55;--roof:84px}
+.house:nth-child(3){--h:#36618a;--roof:58px;margin-top:60px}
+.house:nth-child(4){--h:#c8573d;--r:#7a2f20;--roof:90px}
+.house:nth-child(5){--h:#2f5a83;--roof:70px;margin-top:30px}
+.house:nth-child(6){--h:#227f74;--r:#164f48;--roof:62px;margin-top:50px}
+.door{position:relative;aspect-ratio:3/4;border:0;padding:0;border-radius:6px 6px 2px 2px;background:#0b1828;cursor:pointer;perspective:400px;font:inherit;color:inherit}
+.door:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.glow{position:absolute;inset:0;border-radius:inherit;background:radial-gradient(circle at 50% 60%,#fff1c1,var(--gold) 45%,#e89b3c);opacity:0;transition:opacity .6s .25s;box-shadow:0 0 0 #ffc85700}
+.door.open .glow{opacity:1;box-shadow:0 0 28px 6px #ffc85755}
+.leaf{position:absolute;top:0;bottom:0;width:50%;background:linear-gradient(160deg,#21456b,#173452);border:2px solid #0b1828;display:grid;place-items:center;transition:transform .7s cubic-bezier(.3,.7,.2,1);backface-visibility:hidden}
+.leaf.l{left:0;transform-origin:left;border-radius:6px 0 0 2px}.leaf.r{right:0;transform-origin:right;border-radius:0 6px 2px 0}
+.door.open .leaf.l{transform:rotateY(-110deg)}.door.open .leaf.r{transform:rotateY(110deg)}
+.num{position:absolute;inset:0;display:grid;place-items:center;font:400 clamp(20px,3vw,34px)/1 "Yeseva One",serif;color:var(--snow);text-shadow:0 2px 0 #0006;z-index:2;pointer-events:none;transition:color .4s .3s}
+.door.open .num{color:#5a3410;text-shadow:none}
+.door.locked .num{color:#8ea3b8}
+.door.locked::after{content:"";position:absolute;left:50%;bottom:12%;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:#8ea3b8;z-index:2}
+.door.shake{animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.ground{height:clamp(40px,6vw,70px);background:linear-gradient(#f3f6f8,#d8e3ec);border-radius:50% 50% 0 0/40% 40% 0 0;margin:0 -6vw;position:relative}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(200%);opacity:0;background:var(--snow);color:var(--night);padding:12px 18px;border-radius:10px;font-weight:700;transition:transform .3s;z-index:20;max-width:90vw;text-align:center}
+.toast.show{transform:translateX(-50%) translateY(0);opacity:1}
+.band{background:#d8e3ec;color:var(--night);padding:clamp(24px,3vw,40px) max(4vw,16px)}
+.band p{max-width:70ch;margin:0 auto;font-size:15px}
+dialog{border:0;padding:0;border-radius:14px;max-width:min(560px,92vw);width:100%;background:var(--snow);color:#132a40;box-shadow:0 30px 80px #000a}
+dialog::backdrop{background:#071320cc}
+.card{padding:clamp(20px,4vw,34px)}
+.tag{display:inline-block;font-size:14px;font-weight:800;padding:3px 10px;border-radius:99px;background:var(--c,#2A9D8F);color:#fff;margin-bottom:10px}
+.card h2{font:400 clamp(24px,4vw,32px)/1.1 "Yeseva One",serif;margin:0 0 12px;color:var(--night);text-wrap:balance}
+.date{font-size:14px;color:#55708a;margin:0 0 6px}
+.card p{margin:0 0 12px}
+.quiz{display:grid;gap:8px;margin:14px 0}
+.quiz button{min-height:44px;text-align:left;padding:10px 14px;border-radius:10px;border:2px solid #c9d6e1;background:#fff;font:inherit;color:inherit;cursor:pointer}
+.quiz button:focus-visible,.close:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.quiz button.ok{border-color:var(--teal);background:#e3f4f1}.quiz button.ko{border-color:var(--coral);background:#fdeae5}
+.answer{display:none;background:#fff;border-left:4px solid var(--teal);padding:10px 14px;border-radius:0 8px 8px 0}
+.answer.show{display:block}
+.src{font-size:14px;color:#55708a;margin-top:16px}
+.src a{color:#1B3A5C}
+.close{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:50%;border:0;background:#e2eaf0;color:var(--night);font-size:22px;cursor:pointer}
+@media(max-width:820px){.garland{display:none}.village{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:110px}.house{margin-top:0!important}}
+@media(max-width:480px){.village{grid-template-columns:repeat(2,minmax(0,1fr))}header{padding-right:64px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<section class="sky">
+  <div class="moon" aria-hidden="true"></div>
+  <header>
+    <h1>Le calendrier de l'Avent de Marcel</h1>
+    <p class="lede">Une fenêtre par jour jusqu'au 24 décembre : l'actu de la CCAS, celle du monde, les 80 ans des Activités Sociales et quelques petits défis. Allume le village, une lumière à la fois.</p>
+    <p class="progress" id="progress"></p>
+  </header>
+  <svg class="garland" id="garland" viewBox="0 0 1180 70" preserveAspectRatio="none" aria-hidden="true"></svg>
+  <div class="village" id="village"></div>
+  <div class="ground" aria-hidden="true"></div>
+</section>
+<section class="band">
+  <p>Chaque fenêtre s'ouvre à sa date. Les fenêtres des jours passés restent ouvertes : tu peux rattraper ton retard à tout moment. Les sources sont indiquées sous chaque contenu.</p>
+</section>
+<dialog id="dlg" aria-labelledby="dlg-title">
+  <div class="card" id="card"></div>
+</dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+{
+const JAS='https://journal.ccas.fr/';
+const T={ccas:['Actu CCAS','#2A9D8F'],monde:['Actu du monde','#1B3A5C'],ans:['80 ans','#EE6C4D'],defi:['Défi du jour','#8a5a00'],quiz:['Quiz','#6b3fa0']};
+const D=[
+{d:1,t:'ans',h:'80 bougies, et pas une de trop',p:["Le 8 avril 1946, la loi n° 46-628 nationalise l'électricité et le gaz. Dans la foulée, le Statut national du personnel des IEG donne naissance aux Activités Sociales de l'énergie, gérées par et pour les salariés.","2026 est donc l'année de leurs 80 ans. Première question pour ouvrir le calendrier :"],q:{k:"À l'origine, comment les Activités Sociales sont-elles financées ?",o:["Par une cotisation des salariés","Par 1 % des recettes des ventes d'électricité et de gaz","Par une subvention de l'État"],a:1,e:"C'est le fameux « 1 % » prévu par l'article 25 du Statut national. Son mode de calcul a été réformé en 2017, mais le surnom est resté."},s:[["Loi n° 46-628 du 8 avril 1946 et Statut national, art. 25 (réponses ministérielles, Assemblée nationale)",""]]},
+{d:2,t:'ccas',h:'Les études, ça se fête aussi',p:["À partir de la rentrée universitaire 2026-2027, les Activités Sociales prennent en charge à 100 % la Contribution de vie étudiante et de campus (CVEC), sans condition de ressources. Cette année, la CVEC s'élève à 105 €.","La décision a été votée à l'unanimité par le Bureau du Comité de coordination des CMCAS, le 15 octobre. Un étudiant dans la famille ? Ta CMCAS peut te renseigner."],s:[["Journal des Activités Sociales, 9 novembre 2026",JAS],["etudiant.gouv.fr (montant de la CVEC)","https://www.etudiant.gouv.fr/fr/cvec-une-contribution-pour-de-multiples-actions-3077"]]},
+{d:3,t:'monde',h:'3 décembre : la journée de toutes et tous',p:["C'est aujourd'hui la Journée internationale des personnes handicapées, proclamée par l'ONU.","Côté Activités Sociales, six CMCAS d'Île-de-France ont invité des familles confrontées au handicap à un week-end à Auberville, pour rompre leur isolement et souffler un peu."],s:[["Journal des Activités Sociales, rubrique Île-de-France",JAS+'region/ile-de-france/']]},
+{d:4,t:'quiz',h:'Échec et Cap',p:["Fin octobre, le village vacances CCAS du Cap d'Agde a accueilli CapÉchecs, les Rencontres nationales et internationales d'échecs. Débutants comme grands maîtres, tous les âges étaient sur l'échiquier."],q:{k:"Combien de participants cette année ?",o:["Environ 240","Plus de 1 000","Plus de 10 000"],a:1,e:"Du 24 au 31 octobre, 1 028 participants. Le rendez-vous est accueilli dans un village CCAS depuis 1994."},s:[["Journal des Activités Sociales, 2 novembre 2026",JAS]]},
+{d:5,t:'monde',h:'Le bénévolat, ça se partage',p:["Le 5 décembre, c'est la Journée internationale des volontaires.","Cette année, la CCAS a lancé un appel aux agents bénévoles pour le Festival d'Énergies 2026 à Mondonville (Haute-Garonne). Preuve que l'énergie, ici, ne se mesure pas qu'en kilowattheures."],s:[["Journal des Activités Sociales, rubrique Solidarité",JAS+'category/solidarite/']]},
+{d:6,t:'monde',h:'Saint-Nicolas passe par ici',p:["Le 6 décembre, la Lorraine, le Nord et l'Alsace fêtent saint Nicolas, patron des écoliers. Dans les rues de Nancy, on défile ; dans les maisons, on croque du pain d'épices.","Petit défi pour ce dimanche : apporte lundi une douceur à partager avec ton équipe."]},
+{d:7,t:'defi',h:'Le message en deux lignes',p:["Pense à quelqu'un d'un autre service qui t'a facilité la vie cette année.","Envoie-lui aujourd'hui un message de deux lignes pour le remercier. Pas de pièce jointe, pas de « pour info », juste merci."]},
+{d:8,t:'monde',h:'Lyon allume ses fenêtres',p:["Le 8 décembre, les Lyonnais posent des lumignons sur leurs fenêtres : une tradition née en 1852, devenue aujourd'hui la Fête des Lumières.","Derrière chaque façade illuminée, il y a des électriciens. Une pensée pour eux, et une fenêtre de plus allumée dans notre village."]},
+{d:9,t:'quiz',h:"L'énigme du mercredi",p:["Je brille tout le mois de décembre, je n'ai qu'un fil mais des dizaines d'yeux, et si l'un de nous s'éteint, parfois, tout le monde s'éteint."],q:{k:"Qui suis-je ?",o:["Une guirlande lumineuse","Une réunion d'équipe un vendredi à 17 h","Un sapin"],a:0,e:"La guirlande ! Celles montées en série s'éteignent toutes quand une ampoule lâche. La réunion du vendredi, elle, éteint seulement les sourires."}},
+{d:10,t:'quiz',h:'Des droits pour tout le monde',p:["Le 10 décembre, on célèbre la Journée des droits de l'homme, date anniversaire de l'adoption de la Déclaration universelle des droits de l'homme en 1948."],q:{k:"Dans quelle ville a-t-elle été adoptée ?",o:["New York","Genève","Paris"],a:2,e:"À Paris, au palais de Chaillot, lors de l'Assemblée générale des Nations unies du 10 décembre 1948."}},
+{d:11,t:'monde',h:'Tête en haut, pieds dans la neige',p:["Le 11 décembre, c'est la Journée internationale de la montagne, instituée par l'ONU.","Les montagnes fournissent une grande partie de l'eau douce de la planète. Prends une minute aujourd'hui pour te demander : plutôt sommets enneigés ou bord de mer ?"]},
+{d:12,t:'defi',h:'Dix minutes sans écran',p:["C'est samedi. Le défi du jour : dix minutes sans aucun écran. Pas de téléphone, pas de télé, pas de tablette.","Une tasse, une fenêtre, un livre, une balade. Tes yeux te diront merci lundi."]},
+{d:13,t:'monde',h:'Sainte-Lucie, la lumière en plein hiver',p:["En Suède, le 13 décembre, on fête sainte Lucie : des cortèges vêtus de blanc chantent à la lueur de couronnes de bougies, au cœur des nuits les plus longues.","Partout, l'hiver est l'occasion de faire de la lumière ensemble. Ça tombe bien, c'est un peu le principe de ce calendrier."]},
+{d:14,t:'ccas',h:'Saint-Cyprien souffle 40 bougies',p:["1986-2026 : le village vacances CCAS de Saint-Cyprien, « La Colomine de las Monges », près de Perpignan, fête ses 40 ans.","Le 27 juin, près de 300 personnes s'y sont retrouvées pour célébrer cet héritage vivant des vacances sociales."],s:[["Journal des Activités Sociales, juillet 2026",JAS+'tag/sejour/']]},
+{d:15,t:'defi',h:'Un thé, et que ça saute',p:["Le 15 décembre est la Journée internationale du thé historique, fêtée depuis 2005 par les pays producteurs (l'ONU, elle, a retenu le 21 mai).","Défi du jour : propose un thé, un café ou un chocolat chaud à un collègue que tu croises peu. Dix minutes suffisent."]},
+{d:16,t:'ccas',h:'Une Lorraine à la tête du Comité',p:["Depuis juin 2026, Sabrina Monchablon préside le Comité de coordination des CMCAS. Ancienne présidente de la CMCAS Lorraine Sud Haute-Marne, elle succède à Jean-François Coulin.","Le Comité de coordination fait le lien entre les CMCAS de tout le territoire."],s:[["Journal des Activités Sociales, juillet 2026",JAS+'tag/cmcas/']]},
+{d:17,t:'ans',h:'80 ans, ça se fête à tout âge',p:["Le 19 septembre, à Andilly (Val-d'Oise), les résidents et les salariés de l'Ehpad géré par la CCAS ont célébré ensemble les 80 ans des Activités Sociales.","Un anniversaire qui rassemble toutes les générations : c'est un peu ça, l'esprit maison."],s:[["Journal des Activités Sociales, 6 octobre 2026",JAS+'region/ile-de-france/']]},
+{d:18,t:'quiz',h:'Vrai ou faux ?',p:["Petit test de culture maison avant le week-end."],q:{k:"Les Activités Sociales de l'énergie sont gérées par les salariés et leurs élus.",o:["Vrai","Faux"],a:0,e:"Vrai. Depuis 1946, la gestion des Activités Sociales est confiée aux représentants élus du personnel, à la CCAS comme dans les CMCAS."},s:[["Réponses ministérielles, Assemblée nationale",""]]},
+{d:19,t:'defi',h:'La bande-son de ton année',p:["Quelle chanson t'a accompagné en 2026 ? Celle du trajet du matin, celle qui t'a remonté le moral, celle que tu n'oses pas avouer.","Défi du week-end : partage-la avec ton équipe lundi, et découvre la leur."]},
+{d:20,t:'monde',h:"La solidarité, ce n'est pas que pour les fêtes",p:["Le 20 décembre, l'ONU célèbre la Journée internationale de la solidarité humaine.","Un geste simple pour l'occasion : un don à une banque alimentaire, un coup de fil à un voisin isolé, ou du temps offert à une association près de chez toi."]},
+{d:21,t:'quiz',h:'La nuit la plus longue',p:["Le solstice d'hiver tombe ce lundi 21 décembre : c'est la nuit la plus longue de l'année dans l'hémisphère Nord. Dès demain, les jours rallongent."],q:{k:"Vrai ou faux : en hiver, la Terre est plus loin du Soleil qu'en été.",o:["Vrai","Faux"],a:1,e:"Faux ! La Terre est même au plus près du Soleil début janvier. Ce sont l'inclinaison de son axe et la hauteur du Soleil dans le ciel qui font l'hiver."}},
+{d:22,t:'quiz',h:'Ton année 2026 sur Marcel',p:["Avant de souffler, un dernier coup d'œil dans le rétro."],q:{k:"Qu'est-ce qui a changé sur Marcel en septembre 2026 ?",o:["Marcel est devenu un jeu vidéo","Marcel s'est ouvert à tous les salariés de la CCAS","Marcel a déménagé au Cap d'Agde"],a:1,e:"Depuis septembre, Marcel n'est plus réservé aux managers : tous les salariés de la CCAS y ont accès. Et ce calendrier en est la preuve."}},
+{d:23,t:'defi',h:"Le dernier merci de l'année",p:["Avant de partir en congés, prends deux minutes pour dire merci à ton équipe, à un collègue ou à ton manager.","Un mot sur un post-it, un message, ou simplement de vive voix : ça ne coûte rien et ça réchauffe bien plus qu'un pull de Noël."]},
+{d:24,t:'ans',h:'Le village est allumé',p:["Vingt-quatre fenêtres, vingt-quatre lumières : le village brille de partout. Merci d'avoir ouvert ces portes avec nous.","Pour prolonger les 80 ans, la capsule « La Petite Histoire de la CCAS et des IEG » t'attend sur Marcel.","Belles fêtes, et rendez-vous en 2027 !"]}
+];
+const ORDER=[7,18,2,13,22,10,4,15,20,1,9,24,12,5,17,23,3,11,19,6,14,8,21,16];
+const preview=location.hash==='#apercu'||/[?&]apercu/.test(location.search);
+const now=new Date();
+const openable=d=>preview||now>=new Date(2026,11,d);
+let seen=new Set();
+try{seen=new Set(JSON.parse(localStorage.getItem('marcel-avent-2026')||'[]'))}catch(e){}
+const save=()=>{try{localStorage.setItem('marcel-avent-2026',JSON.stringify([...seen]))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const village=document.getElementById('village');
+let html='';
+for(let h=0;h<6;h++){html+='<div class="house">';for(let w=0;w<4;w++){const d=ORDER[h*4+w];html+=`<button class="door" data-d="${d}" aria-label="Fenêtre du ${d} décembre"><span class="glow"></span><span class="leaf l"></span><span class="leaf r"></span><span class="num">${d}</span></button>`}html+='</div>'}
+village.innerHTML=html;
+const doors=[...village.querySelectorAll('.door')];
+const garland=document.getElementById('garland');
+function drawGarland(){let s='<path d="M0 10 Q 98 60 196 14 T 392 14 T 588 14 T 784 14 T 980 14 T 1180 10" fill="none" stroke="#0b1828" stroke-width="3"/>';
+ for(let i=0;i<24;i++){const x=20+i*(1140/23);const y=14+Math.abs(Math.sin((x/196)*Math.PI))*30;const lit=seen.has(i+1);
+ s+=`<ellipse cx="${x.toFixed(1)}" cy="${(y+8).toFixed(1)}" rx="6" ry="9" fill="${lit?['#FFC857','#EE6C4D','#7fd8cc'][i%3]:'#3a5673'}"${lit?' style="filter:drop-shadow(0 0 6px #ffc857)"':''}/>`}
+ garland.innerHTML=s}
+function refresh(){doors.forEach(b=>{const d=+b.dataset.d;b.classList.toggle('open',seen.has(d));b.classList.toggle('locked',!openable(d))});
+ const n=seen.size;document.getElementById('progress').textContent=n?`${n} fenêtre${n>1?'s':''} allumée${n>1?'s':''} sur 24`:'Aucune fenêtre allumée pour l\'instant';drawGarland()}
+const toast=document.getElementById('toast');let tt;
+function say(m){toast.textContent=m;toast.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('show'),2600)}
+const dlg=document.getElementById('dlg'),card=document.getElementById('card');
+function show(d){const x=D.find(e=>e.d===d);const [lab,col]=T[x.t];
+ let c=`<button class="close" aria-label="Fermer">×</button><span class="tag" style="--c:${col}">${esc(lab)}</span><p class="date">${d} décembre 2026</p><h2 id="dlg-title">${esc(x.h)}</h2>`;
+ c+=x.p.map(p=>`<p>${esc(p)}</p>`).join('');
+ if(x.q){c+=`<p><strong>${esc(x.q.k)}</strong></p><div class="quiz">${x.q.o.map((o,i)=>`<button data-i="${i}">${esc(o)}</button>`).join('')}</div><div class="answer">${esc(x.q.e)}</div>`}
+ if(x.s)c+=`<p class="src">Source : ${x.s.map(([n,u])=>u?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a>`:esc(n)).join(' ; ')}</p>`;
+ card.innerHTML=c;
+ card.querySelector('.close').onclick=()=>dlg.close();
+ card.querySelectorAll('.quiz button').forEach(b=>b.onclick=()=>{const ok=+b.dataset.i===x.q.a;card.querySelectorAll('.quiz button').forEach(o=>{if(+o.dataset.i===x.q.a)o.classList.add('ok')});if(!ok)b.classList.add('ko');card.querySelector('.answer').classList.add('show')});
+ dlg.showModal()}
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+doors.forEach(b=>b.addEventListener('click',()=>{const d=+b.dataset.d;
+ if(!openable(d)){b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');say(`Patience ! Cette fenêtre s'ouvre le ${d} décembre.`);return}
+ const first=!seen.has(d);seen.add(d);save();refresh();setTimeout(()=>show(d),first?650:0)}));
+refresh();
+}
+</script>
+</body>
+</html>
